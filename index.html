@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Surprise pour Marie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div id="screen-warning" class="screen active">
+    <div class="glass-card">
+      <h1>Je t'avais dit de ne pas cliquer </h1>
+      <p class="subtitle">Bon maintenant pars</p>
+      <div class="btn-group">
+        <button class="btn btn-red" onclick="goTo('screen-choice')"> Quitter</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-choice" class="screen">
+    <div class="glass-card choice-card">
+      <h1>Appuie encore pour partir </h1>
+      <div class="btn-group" id="choice-group">
+        <button class="btn btn-red" id="vanishingQuit"> Quitter </button>
+        <button class="btn btn-green" onclick="startMemory()"> Rester </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-memory" class="screen">
+    <div class="glass-card memory-card">
+      <h2 class="title-game"> Memory Game</h2>
+      <p class="game-info">Trouve toutes les paires d'emojis ! </p>
+      <div id="grid"></div>
+    </div>
+  </div>
+
+  <div id="screen-sequence" class="screen">
+    <div class="glass-card memory-card">
+      <h2 class="title-game"> Séquence</h2>
+      <p class="game-info" id="simon-status">Niveau 1 : Regarde bien...</p>
+      
+      <div class="simon-grid">
+        <div class="simon-btn top-left" data-id="0"></div>
+        <div class="simon-btn top-right" data-id="1"></div>
+        <div class="simon-btn bottom-left" data-id="2"></div>
+        <div class="simon-btn bottom-right" data-id="3"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-quiz" class="screen">
+    <div class="glass-card quiz-card">
+      <h2 class="title-game"> Le Quiz</h2>
+      <p class="game-info">Prouve que tu sais de quoi tu parles.</p>
+      
+      <div class="quiz-container">
+        
+        <div class="quiz-item">
+          <p class="quiz-question">1. Quel est l'animal le plus dangereux ?</p>
+          <div class="quiz-options" data-q="1">
+            <button class="quiz-opt" onclick="selectOption(1, 'tortue', this)">La tortue </button>
+            <button class="quiz-opt" onclick="selectOption(1, 'moustique', this)">Le moustique </button>
+            <button class="quiz-opt" onclick="selectOption(1, 'crocodile', this)">Le crocodile </button>
+          </div>
+        </div>
+
+        <div class="quiz-item">
+          <p class="quiz-question">2. À quelle voiture dois-tu d'exquises excuses ?</p>
+          <div class="quiz-options" data-q="2">
+            <button class="quiz-opt" onclick="selectOption(2, 'bmw', this)">BMW</button>
+            <button class="quiz-opt" onclick="selectOption(2, 'mercedes', this)">Mercedes</button>
+            <button class="quiz-opt" onclick="selectOption(2, 'vw', this)">Volkswagen</button>
+          </div>
+        </div>
+
+        <div class="quiz-item">
+          <p class="quiz-question">3. Vrai ou Faux ? <br><span style="font-size:0.8em; opacity:0.8">Le jour où j'embrasse une meuf que j'aime pas je te dois un frigo anti par choc d'1m82 écologique blanc à missiles nucléaires et projectiles lasers vers l'espace</span></p>
+          <div class="quiz-options" data-q="3">
+            <button class="quiz-opt" onclick="selectOption(3, 'vrai', this)">Vrai </button>
+            <button class="quiz-opt" onclick="selectOption(3, 'faux', this)">Faux </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-green" onclick="checkQuiz()"> Vérifier</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-reasons" class="screen">
+    <div class="glass-card">
+      <h2 class="title-game">Pourquoi sortir avec moi ?</h2>
+      <p class="game-info">Voici 3 excellentes raisons...</p>
+      
+      <div class="photo-frame">
+        <img src="photo.jpg" alt="Nous deux" onerror="this.src='https://placehold.co/400x500/pink/white?text=Photo+Manquante';">
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-red" onclick="startTreeGame()">Passer </button>
+        <button class="btn btn-green" onclick="openInterestedModal()">Voir </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-tree" class="screen">
+    <div class="glass-card tree-card">
+      <h2 class="title-game"> Décore le Sapin</h2>
+      <p class="game-info">Clique sur les boules pour les placer sur le sapin !</p>
+      
+      <div class="tree-game-area">
+        <div class="tree-container" id="tree-container">
+            <div class="star"></div>
+            <div class="tree-layer top-layer"></div>
+            <div class="tree-layer middle-layer"></div>
+            <div class="tree-layer bottom-layer"></div>
+            <div class="trunk"></div>
+        </div>
+
+        <div class="ornaments-bank" id="ornaments-bank">
+            <div class="ornament" onclick="placeOrnament(this)">Rires</div>
+            <div class="ornament" onclick="placeOrnament(this)">Projets</div>
+            <div class="ornament" onclick="placeOrnament(this)">Famille</div>
+            <div class="ornament" onclick="placeOrnament(this)">Moments</div>
+            <div class="ornament" onclick="placeOrnament(this)">Love</div>
+        </div>
+      </div>
+
+      <div class="btn-group" style="height: 60px;">
+        <button id="btn-lights" class="btn btn-green hidden-btn" onclick="lightUpTree()"> Allumer les lumières </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-christmas-final" class="screen final-screen-layout">
+    <div class="final-msg-container">
+      <div class="glass-card final-card">
+        <h1 class="christmas-title">Joyeux Noël</h1>
+        <p class="christmas-subtitle">Marie </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-win" class="modal-overlay">
+    <div class="glass-card modal-content">
+      <h1>Bravo Marie ! </h1>
+      <p class="subtitle">Tu as géré ! Prête pour la suite ?</p>
+      <div class="btn-group">
+        <button class="btn btn-green" onclick="startSimonGame()"> Prochaine étape</button>
+      </div>
+    </div>
+  </div>
+  
+  <div id="modal-simon-win" class="modal-overlay">
+    <div class="glass-card modal-content">
+      <h1>Incroyable ! </h1>
+      <p class="subtitle">Tu as une mémoire d'éléphant ! Mais connais-tu les détails ?</p>
+      <div class="btn-group">
+        <button class="btn btn-green" onclick="startQuiz()"> Prochaine étape</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-quiz-fail" class="modal-overlay">
+    <div class="glass-card modal-content">
+      <h1>Aïe aïe aïe... </h1>
+      <p class="subtitle">Personne n'a dit que ce serait facile !</p>
+      <div class="btn-group">
+        <button class="btn btn-red" onclick="closeModal('modal-quiz-fail')"> Réessayer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-quiz-success" class="modal-overlay">
+    <div class="glass-card modal-content">
+      <h1>Tu as enfin réussi </h1>
+      <p class="subtitle">( Le frigo faisait 1m92 )</p>
+      <div class="btn-group">
+        <button class="btn btn-green" onclick="startReasons()"> Prochaine étape</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-interested" class="modal-overlay">
+    <div class="glass-card modal-content">
+      <h1>Alors tu es intéressée ? </h1>
+      <p class="subtitle">On verra ça plus tard </p>
+      <div class="btn-group">
+        <button class="btn btn-green" onclick="startTreeGame()">Continuer </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
